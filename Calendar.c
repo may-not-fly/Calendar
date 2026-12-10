@@ -25,14 +25,16 @@ void make_filepath(char * filepath) ;
 // arrays which will not change (months)
 const char MONTHS[][10] = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"} ;
 const int MONTH_DATES[] = {31, 27, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31} ;
+const char BREAK[] = "--------------------------------------------" ;
 
 /// Loads initial functions
 int main(void) {
-
+    
+    printf("%s\n", BREAK) ;
     int year = 2026 ;
     leap_year(year) ;
-    
     startup() ;
+    printf("%s\n", BREAK) ;
     options() ;
     
     printf("--process ran--\n") ; //test
@@ -266,6 +268,7 @@ void calendar_edit(void) {
     for (int i = 0; i < date; i++) {
         fseek(file, 3, SEEK_CUR) ;
         fgets(date_info, 99, file) ;
+        printf("%s\n", date_info) ;
     }
     fclose(file) ;
     while ((user_input != 'n')) {
