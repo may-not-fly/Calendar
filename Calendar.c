@@ -33,9 +33,8 @@ const char BREAK[] = "--------------------------------------------" ;
 int main(void) {
     
     hr() ;
-    int year = 2026 ;
-    printf("Leap Year? - %d\n", leap_year(year)) ;
     startup() ;
+    
     hr() ;
     options() ;
     
@@ -61,7 +60,7 @@ void get_time(char * current_time) {
     time_t laptop_time ; 
     time(&laptop_time) ; 
 
-    // writes the input to the file that is pointed at
+    // stores the input in a file
     FILE * file ;
     file = fopen("time.txt", "w") ; 
     fprintf(file, ctime(&laptop_time)) ; 
@@ -82,6 +81,8 @@ void check_year(int current_year) {
     char year[5] ;
     FILE * file ;
     file = fopen("last_folder_made.txt", "r") ;
+    
+    // checks whether there is previous folder history
     if (!(file)) {
 		file = fopen("last_folder_made.txt", "w") ;
 		fprintf(file, "0000") ;
@@ -91,9 +92,10 @@ void check_year(int current_year) {
     
     fgets(year, 5, file ) ;
     fclose(file) ;
-    int last_folder_made = (((year[0] - 48) * 1000) + ((year[1] - 48) * 100) + ((year[2] - 48) * 10) + (year[3] - 48)) ;
+    int last_folder_made = (((year[0] - 48) * 1000) + ((year[1] - 48) * 100) + ((year[2] - 48) * 10) + (year[3] - 48)) ; // makes the string an int
     printf("Folders were previously up to: %d\n", last_folder_made) ;
     
+    // makes a years folder if there isn't one
     if (opendir("Years") == NULL) {
 	    int folder = mkdir("Years", 0770 ) ;
     }
@@ -126,22 +128,21 @@ void check_year(int current_year) {
     printf("Folders created up to: %d\n", last_folder_made) ;
 }
 
-/// Makes a folder to contain each of the month text files
+/// Makes a folder for each year missing
 void make_year_folder(int year_num) {
 	
 	char year[10] ;
 	sprintf(year, "Years/%d", year_num) ; 
+    
     // checks whether to make a directory or not
     if (opendir(year) == NULL) {
 	    int folder = mkdir(year, 0770 ) ;
     }
     
-    // printf("got past null check %d\n", year_num) ; //test
 	for (int i = 0; i < 12; i++) {
 		
 		make_month_file(year_num, i) ;
 	}
-    // printf("made all files %d\n", year_num) ; //test
 }
 
 /// Opening files not there and putting date numbers in them
@@ -150,6 +151,7 @@ void make_month_file(int year, int month_num) {
 	char filepath[63] ;
 	sprintf(filepath, "Years/%d/%s.txt", year, MONTHS[month_num]) ;
 	
+    // checks whether the file exists and if not makes the file
 	if (!(fopen(filepath, "r"))) {
 		FILE * file ;
 		file = fopen(filepath, "w") ;
@@ -160,7 +162,6 @@ void make_month_file(int year, int month_num) {
 		}
 		fclose(file) ;
     }
-    // printf("%s\n", filepath) ; //test
 }
 
 int days_in_month(int year, int month) {
@@ -180,7 +181,9 @@ int days_in_month(int year, int month) {
 bool leap_year(int year) {
     
 	if ((year % 4) == 0) {
+        
         if ((year % 100) == 0) {
+            
             if ((year % 400) == 0) {
                 return true ;
             }
@@ -197,14 +200,16 @@ void options(void) {
 
 	bool is_closed = false ;
 
-    // Keeps looping through the options menu until user inputs 4(is_closed == true)
+    // Keeps looping through the options menu until user inputs 4 (is_closed == true)
 	while (is_closed == false) {
 
         int options_input = 0 ;
-        
 		printf("Options:\n1. Calendar\n2. Day Planner\n3. Tasks\n4. Close\n") ;
+        
 		scanf("%i", &options_input) ;
         printf("\n\n\n") ;
+        hr() ;
+        
         if (options_input == 1) {
 
             int calendar_input = 0 ;
