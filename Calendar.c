@@ -24,7 +24,7 @@ void hr() ; // horizontal rule like in HTML
 
 // arrays which will not change (months)
 const char MONTHS[][10] = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"} ;
-const int MONTH_DATES[] = {31, 27, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31} ;
+const int MONTH_DATES[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31} ;
 const char BREAK[] = "--------------------------------------------" ;
 
 
@@ -168,7 +168,7 @@ int days_in_month(int year, int month) {
 	int days ;
 	if (month == 1) {
 		
-		if (leap_year(year)) {days = 28 ;}
+		if (leap_year(year)) {days = 29 ;}
 		else {days = MONTH_DATES[month] ;}
 	}
 	else {days = MONTH_DATES[month] ;}
