@@ -7,7 +7,7 @@
 #include <dirent.h> // for checking directories
 
 // initialise all functions in order to have them in descending order with main() at the top
-void startup(void) ;
+void startup(void) ; 
 void get_time(char * current_time) ;
 void check_year(int current_year) ;
 void make_year_folder(int year_num) ;
@@ -20,21 +20,23 @@ void calendar_view(void) ;
 void day_planner(void) ;
 void tasks(void) ;
 void make_filepath(char * filepath) ;
-
+void hr() ; // horizontal rule like in HTML
 
 // arrays which will not change (months)
 const char MONTHS[][10] = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"} ;
 const int MONTH_DATES[] = {31, 27, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31} ;
 const char BREAK[] = "--------------------------------------------" ;
 
+
+
 /// Loads initial functions
 int main(void) {
     
-    printf("%s\n", BREAK) ;
+    hr() ;
     int year = 2026 ;
-    leap_year(year) ;
+    printf("Leap Year? - %d\n", leap_year(year)) ;
     startup() ;
-    printf("%s\n", BREAK) ;
+    hr() ;
     options() ;
     
     printf("--process ran--\n") ; //test
@@ -46,7 +48,7 @@ void startup(void) {
     
     char current_time[25] ; // initialises string which will contain the full time and date
     get_time(current_time) ; // puts time and date into string
-    printf("\ntime:%s\n", current_time) ; // tells the user the full time and date
+    printf("time:%s\n", current_time) ; // tells the user the full time and date
     
     int current_year = (((current_time[20] - 48) * 1000) + ((current_time[21] - 48) * 100) + ((current_time[22] - 48) * 10) + (current_time[23] - 48)) ;
     check_year(current_year) ;
@@ -176,7 +178,7 @@ int days_in_month(int year, int month) {
 
 /// Checks whether its a leap year
 bool leap_year(int year) {
-    year = 4 ;
+    
 	if ((year % 4) == 0) {
         if ((year % 100) == 0) {
             if ((year % 400) == 0) {
@@ -325,4 +327,9 @@ void make_filepath(char * filepath) {
     scanf("%i", &month) ;
     printf("\n") ;
     sprintf(filepath, "Years/%i/%s.txt", year, MONTHS[month - 1]) ;
+}
+
+void hr(void) {
+    
+    printf("%s\n\n", BREAK) ;   
 }
