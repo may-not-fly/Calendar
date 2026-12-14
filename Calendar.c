@@ -210,48 +210,59 @@ void options(void) {
         printf("\n\n\n") ;
         hr() ;
         
-        if (options_input == 1) {
+		switch (options_input) {
+			case 1:
+				int calendar_input = 0 ;
+        		bool calendar_exit = false ;
+         	  	while (calendar_exit == false) {
 
-            int calendar_input = 0 ;
-        	bool calendar_exit = false ;
-            while (calendar_exit == false) {
+		  			printf("1. Edit Calendar\n2. View Calendar\n3. Back\n") ;
+				   	scanf("%i", &calendar_input) ;
+					switch (calendar_input) {
+						case 1:
+							calendar_edit() ;
+							break ;
+						case 2:
+							calendar_view() ;
+							break ;
+						case 3:
+							calendar_exit = true ;
+							break ;
+						default:
+							printf("That was not a valid input, please try again\n") ;
+					}
+					break ;
+				}
+			case 2:
+				int day_planner_input = 0 ;
+	        	bool day_planner_exit = false ;
+            	while (day_planner_exit == false) {
 
-		        printf("1. Edit Calendar\n2. View Calendar\n3. Back\n") ;
-		        scanf("%i", &calendar_input) ;
-		        if (calendar_input == 1) { calendar_edit() ;} 
-                else if(calendar_input == 2) { calendar_view() ;}
-                else if(calendar_input == 3) { calendar_exit = true ;} 
-                else { printf("That was not a valid input, please try again\n") ;}
-        	}
-        }
-
-		else if (options_input == 2) {
-
-            int day_planner_input = 0 ;
-	        bool day_planner_exit = false ;
-            while (day_planner_exit == false) {
-
-                printf("1. Edit Day Planner\n2. View Day Planner\n3. Back\n") ;
-                scanf("%i", day_planner_input) ;
-                if (day_planner_input == 1) { day_planner();}
-                else if (day_planner_input == 2) { day_planner();}
-                else if (day_planner_input == 3) { day_planner_exit = true ;}
-                else { printf("That was not a valid input, please try again\n") ;}
-            }
-		}
-
-		else if (options_input == 3) {
-			tasks() ;
-		}
-
-		else if (options_input == 4) {
-
-            is_closed = true ;
-		}
-
-		else {
-
-			printf("That was not a valid input, please try again\n") ;
+                	printf("1. Edit Day Planner\n2. View Day Planner\n3. Back\n") ;
+               		scanf("%i", &day_planner_input) ;
+					switch (day_planner_input) {
+						case 1:
+							day_planner() ;
+							break ;
+						case 2:
+							day_planner() ;
+							break ;
+						case 3:
+							day_planner_exit = true ;
+							break ;
+						default:
+							printf("That was not a valid input, please try again\n") ;
+					}
+					break ;
+				}
+			case 3:
+				tasks() ;
+				break ;
+			case 4:
+				is_closed = true ;
+				break ;
+			default:
+				printf("That was not a valid input, please try again\n") ;
 		}
 	}
 }
